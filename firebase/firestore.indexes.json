@@ -1,0 +1,26 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "Workshop",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "Location",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "Gender",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "Catogary",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "Duration",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ]
+}
