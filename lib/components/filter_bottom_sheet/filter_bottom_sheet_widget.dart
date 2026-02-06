@@ -615,7 +615,7 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                                     child: SliderTheme(
                                       data: SliderThemeData(
                                         showValueIndicator:
-                                            ShowValueIndicator.always,
+                                            ShowValueIndicator.onDrag,
                                       ),
                                       child: Container(
                                         width: 230.0,
