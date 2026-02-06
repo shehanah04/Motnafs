@@ -10,6 +10,7 @@ import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'create_acc_hobbyist_model.dart';
 export 'create_acc_hobbyist_model.dart';
 
@@ -59,6 +60,8 @@ class _CreateAccHobbyistWidgetState extends State<CreateAccHobbyistWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -849,24 +852,16 @@ class _CreateAccHobbyistWidgetState extends State<CreateAccHobbyistWidget> {
                             controller: _model.dropDownValueController ??=
                                 FormFieldController<String>(null),
                             options: [
-                              'الرياض',
-                              'الدمام',
-                              'جدة',
-                              'الطائف',
-                              'مكة',
-                              'الظهران',
-                              'الجبيل',
-                              'بريدة',
-                              'عنيزة',
-                              'تبوك',
-                              'أبها',
-                              'جيزان',
-                              'المدينة المنورة'
+                              getJsonField(
+                                FFAppState().city,
+                                r'''$.city''',
+                              ).toString()
                             ],
                             onChanged: (val) =>
                                 safeSetState(() => _model.dropDownValue = val),
                             width: MediaQuery.sizeOf(context).width * 0.254,
                             height: 47.1,
+                            maxHeight: 300.0,
                             searchHintTextStyle: FlutterFlowTheme.of(context)
                                 .labelMedium
                                 .override(
