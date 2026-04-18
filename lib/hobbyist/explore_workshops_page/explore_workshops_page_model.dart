@@ -1,4 +1,5 @@
 import '/flutter_flow/flutter_flow_util.dart';
+import '/index.dart';
 import 'explore_workshops_page_widget.dart' show ExploreWorkshopsPageWidget;
 import 'package:flutter/material.dart';
 

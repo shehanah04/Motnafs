@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
-import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -46,11 +45,6 @@ class WorkshopRecord extends FirestoreRecord {
   double get price => _price ?? 0.0;
   bool hasPrice() => _price != null;
 
-  // "Duration" field.
-  double? _duration;
-  double get duration => _duration ?? 0.0;
-  bool hasDuration() => _duration != null;
-
   // "Gender" field.
   String? _gender;
   String get gender => _gender ?? '';
@@ -66,20 +60,50 @@ class WorkshopRecord extends FirestoreRecord {
   String get catogary => _catogary ?? '';
   bool hasCatogary() => _catogary != null;
 
-  // "Sessions" field.
-  List<DateTime>? _sessions;
-  List<DateTime> get sessions => _sessions ?? const [];
-  bool hasSessions() => _sessions != null;
-
   // "Vendor" field.
   DocumentReference? _vendor;
   DocumentReference? get vendor => _vendor;
   bool hasVendor() => _vendor != null;
 
-  // "points" field.
-  double? _points;
-  double get points => _points ?? 0.0;
+  // "created_at" field.
+  DateTime? _createdAt;
+  DateTime? get createdAt => _createdAt;
+  bool hasCreatedAt() => _createdAt != null;
+
+  // "Status" field.
+  String? _status;
+  String get status => _status ?? '';
+  bool hasStatus() => _status != null;
+
+  // "Duration" field.
+  double? _duration;
+  double get duration => _duration ?? 0.0;
+  bool hasDuration() => _duration != null;
+
+  // "average_rating" field.
+  double? _averageRating;
+  double get averageRating => _averageRating ?? 0.0;
+  bool hasAverageRating() => _averageRating != null;
+
+  // "review_count" field.
+  int? _reviewCount;
+  int get reviewCount => _reviewCount ?? 0;
+  bool hasReviewCount() => _reviewCount != null;
+
+  // "has_available_sessions" field.
+  bool? _hasAvailableSessions;
+  bool get hasAvailableSessions => _hasAvailableSessions ?? false;
+  bool hasHasAvailableSessions() => _hasAvailableSessions != null;
+
+  // "Points" field.
+  int? _points;
+  int get points => _points ?? 0;
   bool hasPoints() => _points != null;
+
+  // "workshopID" field.
+  String? _workshopID;
+  String get workshopID => _workshopID ?? '';
+  bool hasWorkshopID() => _workshopID != null;
 
   void _initializeFields() {
     _name = snapshotData['Name'] as String?;
@@ -88,13 +112,18 @@ class WorkshopRecord extends FirestoreRecord {
     _location = snapshotData['Location'] as String?;
     _locationURL = snapshotData['locationURL'] as String?;
     _price = castToType<double>(snapshotData['Price']);
-    _duration = castToType<double>(snapshotData['Duration']);
     _gender = snapshotData['Gender'] as String?;
     _photoURL = snapshotData['PhotoURL'] as String?;
     _catogary = snapshotData['Catogary'] as String?;
-    _sessions = getDataList(snapshotData['Sessions']);
     _vendor = snapshotData['Vendor'] as DocumentReference?;
-    _points = castToType<double>(snapshotData['points']);
+    _createdAt = snapshotData['created_at'] as DateTime?;
+    _status = snapshotData['Status'] as String?;
+    _duration = castToType<double>(snapshotData['Duration']);
+    _averageRating = castToType<double>(snapshotData['average_rating']);
+    _reviewCount = castToType<int>(snapshotData['review_count']);
+    _hasAvailableSessions = snapshotData['has_available_sessions'] as bool?;
+    _points = castToType<int>(snapshotData['Points']);
+    _workshopID = snapshotData['workshopID'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -138,12 +167,18 @@ Map<String, dynamic> createWorkshopRecordData({
   String? location,
   String? locationURL,
   double? price,
-  double? duration,
   String? gender,
   String? photoURL,
   String? catogary,
   DocumentReference? vendor,
-  double? points,
+  DateTime? createdAt,
+  String? status,
+  double? duration,
+  double? averageRating,
+  int? reviewCount,
+  bool? hasAvailableSessions,
+  int? points,
+  String? workshopID,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -153,12 +188,18 @@ Map<String, dynamic> createWorkshopRecordData({
       'Location': location,
       'locationURL': locationURL,
       'Price': price,
-      'Duration': duration,
       'Gender': gender,
       'PhotoURL': photoURL,
       'Catogary': catogary,
       'Vendor': vendor,
-      'points': points,
+      'created_at': createdAt,
+      'Status': status,
+      'Duration': duration,
+      'average_rating': averageRating,
+      'review_count': reviewCount,
+      'has_available_sessions': hasAvailableSessions,
+      'Points': points,
+      'workshopID': workshopID,
     }.withoutNulls,
   );
 
@@ -170,20 +211,24 @@ class WorkshopRecordDocumentEquality implements Equality<WorkshopRecord> {
 
   @override
   bool equals(WorkshopRecord? e1, WorkshopRecord? e2) {
-    const listEquality = ListEquality();
     return e1?.name == e2?.name &&
         e1?.description == e2?.description &&
         e1?.capacity == e2?.capacity &&
         e1?.location == e2?.location &&
         e1?.locationURL == e2?.locationURL &&
         e1?.price == e2?.price &&
-        e1?.duration == e2?.duration &&
         e1?.gender == e2?.gender &&
         e1?.photoURL == e2?.photoURL &&
         e1?.catogary == e2?.catogary &&
-        listEquality.equals(e1?.sessions, e2?.sessions) &&
         e1?.vendor == e2?.vendor &&
-        e1?.points == e2?.points;
+        e1?.createdAt == e2?.createdAt &&
+        e1?.status == e2?.status &&
+        e1?.duration == e2?.duration &&
+        e1?.averageRating == e2?.averageRating &&
+        e1?.reviewCount == e2?.reviewCount &&
+        e1?.hasAvailableSessions == e2?.hasAvailableSessions &&
+        e1?.points == e2?.points &&
+        e1?.workshopID == e2?.workshopID;
   }
 
   @override
@@ -194,13 +239,18 @@ class WorkshopRecordDocumentEquality implements Equality<WorkshopRecord> {
         e?.location,
         e?.locationURL,
         e?.price,
-        e?.duration,
         e?.gender,
         e?.photoURL,
         e?.catogary,
-        e?.sessions,
         e?.vendor,
-        e?.points
+        e?.createdAt,
+        e?.status,
+        e?.duration,
+        e?.averageRating,
+        e?.reviewCount,
+        e?.hasAvailableSessions,
+        e?.points,
+        e?.workshopID
       ]);
 
   @override

@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:provider/provider.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
-import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
 import '/index.dart';
@@ -136,19 +136,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => FaqWidget(),
         ),
         FFRoute(
-          name: SearchWidget.routeName,
-          path: SearchWidget.routePath,
-          builder: (context, params) => SearchWidget(),
-        ),
-        FFRoute(
-          name: HobbyistHomePageWidget.routeName,
-          path: HobbyistHomePageWidget.routePath,
-          builder: (context, params) => HobbyistHomePageWidget(
-            workshop: params.getParam(
-              'workshop',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['Workshop'],
+          name: SearchPageWidget.routeName,
+          path: SearchPageWidget.routePath,
+          builder: (context, params) => SearchPageWidget(
+            searchTerm: params.getParam(
+              'searchTerm',
+              ParamType.String,
             ),
           ),
         ),
@@ -160,32 +153,309 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: NotificationWidget.routeName,
           path: NotificationWidget.routePath,
-          builder: (context, params) => NotificationWidget(),
+          builder: (context, params) => NotificationWidget(
+            userRef: params.getParam(
+              'userRef',
+              ParamType.String,
+            ),
+          ),
         ),
         FFRoute(
-          name: FirstHobbyistHomePageWidget.routeName,
-          path: FirstHobbyistHomePageWidget.routePath,
-          builder: (context, params) => FirstHobbyistHomePageWidget(),
+          name: HobbyistHomePageWidget.routeName,
+          path: HobbyistHomePageWidget.routePath,
+          builder: (context, params) => HobbyistHomePageWidget(),
         ),
         FFRoute(
           name: ExploreWorkshopsPageWidget.routeName,
           path: ExploreWorkshopsPageWidget.routePath,
-          builder: (context, params) => ExploreWorkshopsPageWidget(),
-        ),
-        FFRoute(
-          name: AdminHomepageWidget.routeName,
-          path: AdminHomepageWidget.routePath,
-          builder: (context, params) => AdminHomepageWidget(),
+          builder: (context, params) => ExploreWorkshopsPageWidget(
+            isRecommendationList: params.getParam(
+              'isRecommendationList',
+              ParamType.bool,
+            ),
+          ),
         ),
         FFRoute(
           name: CommunitiesCategoryWidget.routeName,
           path: CommunitiesCategoryWidget.routePath,
-          builder: (context, params) => CommunitiesCategoryWidget(),
+          builder: (context, params) => CommunitiesCategoryWidget(
+            tabIndex: params.getParam(
+              'tabIndex',
+              ParamType.int,
+            ),
+          ),
         ),
         FFRoute(
           name: HobbyistBookingsPageWidget.routeName,
           path: HobbyistBookingsPageWidget.routePath,
-          builder: (context, params) => HobbyistBookingsPageWidget(),
+          builder: (context, params) => HobbyistBookingsPageWidget(
+            tabIndex: params.getParam(
+              'tabIndex',
+              ParamType.int,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: WorkshopDetailsPageWidget.routeName,
+          path: WorkshopDetailsPageWidget.routePath,
+          builder: (context, params) => WorkshopDetailsPageWidget(
+            workshopRef: params.getParam(
+              'workshopRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Workshop'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: HobbyistProfilePageWidget.routeName,
+          path: HobbyistProfilePageWidget.routePath,
+          builder: (context, params) => HobbyistProfilePageWidget(),
+        ),
+        FFRoute(
+          name: HobbyistEditProfileWidget.routeName,
+          path: HobbyistEditProfileWidget.routePath,
+          builder: (context, params) => HobbyistEditProfileWidget(),
+        ),
+        FFRoute(
+          name: WorkshopBookingPageWidget.routeName,
+          path: WorkshopBookingPageWidget.routePath,
+          builder: (context, params) => WorkshopBookingPageWidget(
+            workshopRef: params.getParam(
+              'workshopRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Workshop'],
+            ),
+            sessionRef: params.getParam(
+              'sessionRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Sessions'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: TakeTestPageWidget.routeName,
+          path: TakeTestPageWidget.routePath,
+          builder: (context, params) => TakeTestPageWidget(
+            name: params.getParam(
+              'name',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: TypeDescriptionPageWidget.routeName,
+          path: TypeDescriptionPageWidget.routePath,
+          builder: (context, params) => TypeDescriptionPageWidget(
+            personalityType: params.getParam(
+              'personalityType',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CreatingCommunityRequestWidget.routeName,
+          path: CreatingCommunityRequestWidget.routePath,
+          builder: (context, params) => CreatingCommunityRequestWidget(),
+        ),
+        FFRoute(
+          name: TestWebPageWidget.routeName,
+          path: TestWebPageWidget.routePath,
+          builder: (context, params) => TestWebPageWidget(
+            testURL: params.getParam(
+              'testURL',
+              ParamType.String,
+            ),
+            testID: params.getParam(
+              'testID',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: AddReviewPageWidget.routeName,
+          path: AddReviewPageWidget.routePath,
+          builder: (context, params) => AddReviewPageWidget(
+            workshopRef: params.getParam(
+              'workshopRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Workshop'],
+            ),
+            sessionRef: params.getParam(
+              'sessionRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Sessions'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: AddNewWorkshopWidget.routeName,
+          path: AddNewWorkshopWidget.routePath,
+          builder: (context, params) => AddNewWorkshopWidget(),
+        ),
+        FFRoute(
+          name: PostMessageWidget.routeName,
+          path: PostMessageWidget.routePath,
+          builder: (context, params) => PostMessageWidget(
+            communityref: params.getParam(
+              'communityref',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Community'],
+            ),
+            hobbyistref: params.getParam(
+              'hobbyistref',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Hobbyist'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: VendorProfilePageWidget.routeName,
+          path: VendorProfilePageWidget.routePath,
+          builder: (context, params) => VendorProfilePageWidget(),
+        ),
+        FFRoute(
+          name: VendorEditProfileWidget.routeName,
+          path: VendorEditProfileWidget.routePath,
+          builder: (context, params) => VendorEditProfileWidget(),
+        ),
+        FFRoute(
+          name: VendorEditLicenseWidget.routeName,
+          path: VendorEditLicenseWidget.routePath,
+          builder: (context, params) => VendorEditLicenseWidget(),
+        ),
+        FFRoute(
+          name: VendorLicenseInfoWidget.routeName,
+          path: VendorLicenseInfoWidget.routePath,
+          builder: (context, params) => VendorLicenseInfoWidget(
+            name: params.getParam(
+              'name',
+              ParamType.String,
+            ),
+            pass: params.getParam(
+              'pass',
+              ParamType.String,
+            ),
+            email: params.getParam(
+              'email',
+              ParamType.String,
+            ),
+            location: params.getParam(
+              'location',
+              ParamType.String,
+            ),
+            phonenumber: params.getParam(
+              'phonenumber',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: AdminHomePageWidget.routeName,
+          path: AdminHomePageWidget.routePath,
+          builder: (context, params) => AdminHomePageWidget(),
+        ),
+        FFRoute(
+          name: VendorAccPageWidget.routeName,
+          path: VendorAccPageWidget.routePath,
+          builder: (context, params) => VendorAccPageWidget(),
+        ),
+        FFRoute(
+          name: CommunityReqPageWidget.routeName,
+          path: CommunityReqPageWidget.routePath,
+          builder: (context, params) => CommunityReqPageWidget(),
+        ),
+        FFRoute(
+          name: HandleReqPageWidget.routeName,
+          path: HandleReqPageWidget.routePath,
+          builder: (context, params) => HandleReqPageWidget(),
+        ),
+        FFRoute(
+          name: SupportRequestWidget.routeName,
+          path: SupportRequestWidget.routePath,
+          builder: (context, params) => SupportRequestWidget(),
+        ),
+        FFRoute(
+          name: EditWorkshopDetailsWidget.routeName,
+          path: EditWorkshopDetailsWidget.routePath,
+          builder: (context, params) => EditWorkshopDetailsWidget(
+            workshopRef: params.getParam(
+              'workshopRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Workshop'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CommunityReqDetailsWidget.routeName,
+          path: CommunityReqDetailsWidget.routePath,
+          builder: (context, params) => CommunityReqDetailsWidget(
+            requestRef: params.getParam(
+              'requestRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Request'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: HandleReqDetailsWidget.routeName,
+          path: HandleReqDetailsWidget.routePath,
+          builder: (context, params) => HandleReqDetailsWidget(
+            requestRef: params.getParam(
+              'requestRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Request'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: WorkshopDetailsWidget.routeName,
+          path: WorkshopDetailsWidget.routePath,
+          builder: (context, params) => WorkshopDetailsWidget(
+            workshopRef: params.getParam(
+              'workshopRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Workshop'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: SupportPageWidget.routeName,
+          path: SupportPageWidget.routePath,
+          builder: (context, params) => SupportPageWidget(
+            userRef: params.getParam(
+              'userRef',
+              ParamType.String,
+            ),
+          ),
+        ),
+        FFRoute(
+          name: CommunityDetailsWidget.routeName,
+          path: CommunityDetailsWidget.routePath,
+          builder: (context, params) => CommunityDetailsWidget(
+            hobbyistref: params.getParam(
+              'hobbyistref',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['Hobbyist'],
+            ),
+            categoryref: params.getParam(
+              'categoryref',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['categories'],
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -372,12 +642,11 @@ class FFRoute {
           final child = appStateNotifier.loading
               ? Center(
                   child: SizedBox(
-                    width: 50.0,
-                    height: 50.0,
-                    child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        FlutterFlowTheme.of(context).primary,
-                      ),
+                    width: 30.0,
+                    height: 30.0,
+                    child: SpinKitFoldingCube(
+                      color: Color(0x6293B2A0),
+                      size: 30.0,
                     ),
                   ),
                 )
@@ -387,6 +656,7 @@ class FFRoute {
           return transitionInfo.hasTransition
               ? CustomTransitionPage(
                   key: state.pageKey,
+                  name: state.name,
                   child: child,
                   transitionDuration: transitionInfo.duration,
                   transitionsBuilder:
@@ -404,7 +674,8 @@ class FFRoute {
                     child,
                   ),
                 )
-              : MaterialPage(key: state.pageKey, child: child);
+              : MaterialPage(
+                  key: state.pageKey, name: state.name, child: child);
         },
         routes: routes,
       );

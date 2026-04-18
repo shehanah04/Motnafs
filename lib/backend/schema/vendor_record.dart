@@ -55,6 +55,16 @@ class VendorRecord extends FirestoreRecord {
   String get licensePhotoURL => _licensePhotoURL ?? '';
   bool hasLicensePhotoURL() => _licensePhotoURL != null;
 
+  // "Status" field.
+  String? _status;
+  String get status => _status ?? '';
+  bool hasStatus() => _status != null;
+
+  // "UID" field.
+  String? _uid;
+  String get uid => _uid ?? '';
+  bool hasUid() => _uid != null;
+
   void _initializeFields() {
     _name = snapshotData['Name'] as String?;
     _phoneNumber = snapshotData['PhoneNumber'] as String?;
@@ -64,6 +74,8 @@ class VendorRecord extends FirestoreRecord {
     _photoURL = snapshotData['PhotoURL'] as String?;
     _user = snapshotData['User'] as DocumentReference?;
     _licensePhotoURL = snapshotData['LicensePhotoURL'] as String?;
+    _status = snapshotData['Status'] as String?;
+    _uid = snapshotData['UID'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -108,6 +120,8 @@ Map<String, dynamic> createVendorRecordData({
   String? photoURL,
   DocumentReference? user,
   String? licensePhotoURL,
+  String? status,
+  String? uid,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -119,6 +133,8 @@ Map<String, dynamic> createVendorRecordData({
       'PhotoURL': photoURL,
       'User': user,
       'LicensePhotoURL': licensePhotoURL,
+      'Status': status,
+      'UID': uid,
     }.withoutNulls,
   );
 
@@ -137,7 +153,9 @@ class VendorRecordDocumentEquality implements Equality<VendorRecord> {
         e1?.licenseExpairyDate == e2?.licenseExpairyDate &&
         e1?.photoURL == e2?.photoURL &&
         e1?.user == e2?.user &&
-        e1?.licensePhotoURL == e2?.licensePhotoURL;
+        e1?.licensePhotoURL == e2?.licensePhotoURL &&
+        e1?.status == e2?.status &&
+        e1?.uid == e2?.uid;
   }
 
   @override
@@ -149,7 +167,9 @@ class VendorRecordDocumentEquality implements Equality<VendorRecord> {
         e?.licenseExpairyDate,
         e?.photoURL,
         e?.user,
-        e?.licensePhotoURL
+        e?.licensePhotoURL,
+        e?.status,
+        e?.uid
       ]);
 
   @override

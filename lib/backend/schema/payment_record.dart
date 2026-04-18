@@ -35,11 +35,17 @@ class PaymentRecord extends FirestoreRecord {
   DocumentReference? get booking => _booking;
   bool hasBooking() => _booking != null;
 
+  // "Points" field.
+  int? _points;
+  int get points => _points ?? 0;
+  bool hasPoints() => _points != null;
+
   void _initializeFields() {
     _status = snapshotData['Status'] as String?;
     _amount = castToType<double>(snapshotData['Amount']);
     _method = snapshotData['Method'] as String?;
     _booking = snapshotData['Booking'] as DocumentReference?;
+    _points = castToType<int>(snapshotData['Points']);
   }
 
   static CollectionReference get collection =>
@@ -81,6 +87,7 @@ Map<String, dynamic> createPaymentRecordData({
   double? amount,
   String? method,
   DocumentReference? booking,
+  int? points,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -88,6 +95,7 @@ Map<String, dynamic> createPaymentRecordData({
       'Amount': amount,
       'Method': method,
       'Booking': booking,
+      'Points': points,
     }.withoutNulls,
   );
 
@@ -102,12 +110,13 @@ class PaymentRecordDocumentEquality implements Equality<PaymentRecord> {
     return e1?.status == e2?.status &&
         e1?.amount == e2?.amount &&
         e1?.method == e2?.method &&
-        e1?.booking == e2?.booking;
+        e1?.booking == e2?.booking &&
+        e1?.points == e2?.points;
   }
 
   @override
-  int hash(PaymentRecord? e) =>
-      const ListEquality().hash([e?.status, e?.amount, e?.method, e?.booking]);
+  int hash(PaymentRecord? e) => const ListEquality()
+      .hash([e?.status, e?.amount, e?.method, e?.booking, e?.points]);
 
   @override
   bool isValidKey(Object? o) => o is PaymentRecord;

@@ -5,11 +5,61 @@
       "queryScope": "COLLECTION",
       "fields": [
         {
+          "fieldPath": "Status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "Vendor",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Notifications",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "recipient_ref",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Workshop",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "has_available_sessions",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Workshop",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
           "fieldPath": "Location",
           "order": "ASCENDING"
         },
         {
           "fieldPath": "Gender",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "has_available_sessions",
           "order": "ASCENDING"
         },
         {
@@ -19,6 +69,102 @@
         {
           "fieldPath": "Duration",
           "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Sessions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "workshop_ref",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "start_time",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Review",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "workshop_ref",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Booking",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "Hobbyist",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "Status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "CompletedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "PostMassage",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "Community",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "DateTime",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Request",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "RequestType",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "Stauts",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "DateTime",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "Request",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "Sender",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "DateTime",
+          "order": "DESCENDING"
         }
       ]
     }

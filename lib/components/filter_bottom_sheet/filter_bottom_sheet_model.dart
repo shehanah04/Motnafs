@@ -31,20 +31,16 @@ class FilterBottomSheetModel extends FlutterFlowModel<FilterBottomSheetWidget> {
   String? dropDownValue;
   FormFieldController<String>? dropDownValueController;
   // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController1;
-  List<String>? get choiceChipsValues1 => choiceChipsValueController1?.value;
-  set choiceChipsValues1(List<String>? val) =>
-      choiceChipsValueController1?.value = val;
+  FormFieldController<List<String>>? choiceChipsValueController;
+  List<String>? get choiceChipsValues => choiceChipsValueController?.value;
+  set choiceChipsValues(List<String>? val) =>
+      choiceChipsValueController?.value = val;
   // State field(s) for RadioButton widget.
   FormFieldController<String>? radioButtonValueController;
   // State field(s) for Slider widget.
-  double? sliderValue;
-  // State field(s) for ChoiceChips widget.
-  FormFieldController<List<String>>? choiceChipsValueController2;
-  String? get choiceChipsValue2 =>
-      choiceChipsValueController2?.value?.firstOrNull;
-  set choiceChipsValue2(String? val) =>
-      choiceChipsValueController2?.value = val != null ? [val] : [];
+  double? sliderValue1;
+  // State field(s) for Slider widget.
+  double? sliderValue2;
 
   @override
   void initState(BuildContext context) {}

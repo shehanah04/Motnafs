@@ -12,6 +12,8 @@ class AuthPageModel extends FlutterFlowModel<AuthPageWidget> {
   // Stores action output result for [Firestore Query - Query a collection] action in AuthPage widget.
   HobbyistRecord? hobbyyistQ;
   // Stores action output result for [Firestore Query - Query a collection] action in AuthPage widget.
+  HobbyistRecord? fetchedHobbyist;
+  // Stores action output result for [Firestore Query - Query a collection] action in AuthPage widget.
   VendorRecord? vendorQ;
 
   @override

@@ -1,3 +1,4 @@
+import '/components/nav_bar/nav_bar_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
 import 'hobbyist_bookings_page_widget.dart' show HobbyistBookingsPageWidget;
@@ -14,18 +15,17 @@ class HobbyistBookingsPageModel
   int get tabBarPreviousIndex =>
       tabBarController != null ? tabBarController!.previousIndex : 0;
 
-  // State field(s) for MouseRegion widget.
-  bool mouseRegionHovered1 = false;
-  // State field(s) for MouseRegion widget.
-  bool mouseRegionHovered2 = false;
-  // State field(s) for MouseRegion widget.
-  bool mouseRegionHovered3 = false;
+  // Model for navBar component.
+  late NavBarModel navBarModel;
 
   @override
-  void initState(BuildContext context) {}
+  void initState(BuildContext context) {
+    navBarModel = createModel(context, () => NavBarModel());
+  }
 
   @override
   void dispose() {
     tabBarController?.dispose();
+    navBarModel.dispose();
   }
 }

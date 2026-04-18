@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
+import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -35,11 +36,30 @@ class CommunityRecord extends FirestoreRecord {
   String get photoURL => _photoURL ?? '';
   bool hasPhotoURL() => _photoURL != null;
 
+  // "Community_category" field.
+  DocumentReference? _communityCategory;
+  DocumentReference? get communityCategory => _communityCategory;
+  bool hasCommunityCategory() => _communityCategory != null;
+
+  // "Members" field.
+  List<DocumentReference>? _members;
+  List<DocumentReference> get members => _members ?? const [];
+  bool hasMembers() => _members != null;
+
+  // "isMainCommunity" field.
+  bool? _isMainCommunity;
+  bool get isMainCommunity => _isMainCommunity ?? false;
+  bool hasIsMainCommunity() => _isMainCommunity != null;
+
   void _initializeFields() {
     _name = snapshotData['Name'] as String?;
     _category = snapshotData['Category'] as String?;
     _description = snapshotData['Description'] as String?;
     _photoURL = snapshotData['PhotoURL'] as String?;
+    _communityCategory =
+        snapshotData['Community_category'] as DocumentReference?;
+    _members = getDataList(snapshotData['Members']);
+    _isMainCommunity = snapshotData['isMainCommunity'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -81,6 +101,8 @@ Map<String, dynamic> createCommunityRecordData({
   String? category,
   String? description,
   String? photoURL,
+  DocumentReference? communityCategory,
+  bool? isMainCommunity,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -88,6 +110,8 @@ Map<String, dynamic> createCommunityRecordData({
       'Category': category,
       'Description': description,
       'PhotoURL': photoURL,
+      'Community_category': communityCategory,
+      'isMainCommunity': isMainCommunity,
     }.withoutNulls,
   );
 
@@ -99,15 +123,26 @@ class CommunityRecordDocumentEquality implements Equality<CommunityRecord> {
 
   @override
   bool equals(CommunityRecord? e1, CommunityRecord? e2) {
+    const listEquality = ListEquality();
     return e1?.name == e2?.name &&
         e1?.category == e2?.category &&
         e1?.description == e2?.description &&
-        e1?.photoURL == e2?.photoURL;
+        e1?.photoURL == e2?.photoURL &&
+        e1?.communityCategory == e2?.communityCategory &&
+        listEquality.equals(e1?.members, e2?.members) &&
+        e1?.isMainCommunity == e2?.isMainCommunity;
   }
 
   @override
-  int hash(CommunityRecord? e) => const ListEquality()
-      .hash([e?.name, e?.category, e?.description, e?.photoURL]);
+  int hash(CommunityRecord? e) => const ListEquality().hash([
+        e?.name,
+        e?.category,
+        e?.description,
+        e?.photoURL,
+        e?.communityCategory,
+        e?.members,
+        e?.isMainCommunity
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is CommunityRecord;

@@ -25,21 +25,27 @@ class BookingRecord extends FirestoreRecord {
   DocumentReference? get hobbyist => _hobbyist;
   bool hasHobbyist() => _hobbyist != null;
 
-  // "Workshop" field.
-  DocumentReference? _workshop;
-  DocumentReference? get workshop => _workshop;
-  bool hasWorkshop() => _workshop != null;
-
   // "Status" field.
   String? _status;
   String get status => _status ?? '';
   bool hasStatus() => _status != null;
 
+  // "Session" field.
+  DocumentReference? _session;
+  DocumentReference? get session => _session;
+  bool hasSession() => _session != null;
+
+  // "CompletedAt" field.
+  DateTime? _completedAt;
+  DateTime? get completedAt => _completedAt;
+  bool hasCompletedAt() => _completedAt != null;
+
   void _initializeFields() {
     _dateTime = snapshotData['DateTime'] as DateTime?;
     _hobbyist = snapshotData['Hobbyist'] as DocumentReference?;
-    _workshop = snapshotData['Workshop'] as DocumentReference?;
     _status = snapshotData['Status'] as String?;
+    _session = snapshotData['Session'] as DocumentReference?;
+    _completedAt = snapshotData['CompletedAt'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -79,15 +85,17 @@ class BookingRecord extends FirestoreRecord {
 Map<String, dynamic> createBookingRecordData({
   DateTime? dateTime,
   DocumentReference? hobbyist,
-  DocumentReference? workshop,
   String? status,
+  DocumentReference? session,
+  DateTime? completedAt,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'DateTime': dateTime,
       'Hobbyist': hobbyist,
-      'Workshop': workshop,
       'Status': status,
+      'Session': session,
+      'CompletedAt': completedAt,
     }.withoutNulls,
   );
 
@@ -101,13 +109,14 @@ class BookingRecordDocumentEquality implements Equality<BookingRecord> {
   bool equals(BookingRecord? e1, BookingRecord? e2) {
     return e1?.dateTime == e2?.dateTime &&
         e1?.hobbyist == e2?.hobbyist &&
-        e1?.workshop == e2?.workshop &&
-        e1?.status == e2?.status;
+        e1?.status == e2?.status &&
+        e1?.session == e2?.session &&
+        e1?.completedAt == e2?.completedAt;
   }
 
   @override
   int hash(BookingRecord? e) => const ListEquality()
-      .hash([e?.dateTime, e?.hobbyist, e?.workshop, e?.status]);
+      .hash([e?.dateTime, e?.hobbyist, e?.status, e?.session, e?.completedAt]);
 
   @override
   bool isValidKey(Object? o) => o is BookingRecord;

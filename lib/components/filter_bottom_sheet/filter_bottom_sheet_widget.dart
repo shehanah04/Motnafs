@@ -51,7 +51,7 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
     return Padding(
       padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 10.0, 0.0),
       child: Container(
-        width: 300.0,
+        width: double.infinity,
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
@@ -356,7 +356,7 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                                   .map((label) => ChipData(label))
                                   .toList(),
                               onChanged: (val) => safeSetState(
-                                  () => _model.choiceChipsValues1 = val),
+                                  () => _model.choiceChipsValues = val),
                               selectedChipStyle: ChipStyle(
                                 backgroundColor: Color(0x94696D4C),
                                 textStyle: FlutterFlowTheme.of(context)
@@ -417,9 +417,9 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                               chipSpacing: 8.0,
                               rowSpacing: 8.0,
                               multiselect: true,
-                              initialized: _model.choiceChipsValues1 != null,
+                              initialized: _model.choiceChipsValues != null,
                               alignment: WrapAlignment.start,
-                              controller: _model.choiceChipsValueController1 ??=
+                              controller: _model.choiceChipsValueController ??=
                                   FormFieldController<List<String>>(
                                 [],
                               ),
@@ -504,7 +504,7 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                               alignment: AlignmentDirectional(-1.0, 0.0),
                               child: FlutterFlowRadioButton(
                                 options:
-                                    ['نساء', 'رجال', 'نساء  ورجال'].toList(),
+                                    ['نساء', 'رجال', 'نساء ورجال'].toList(),
                                 onChanged: (val) => safeSetState(() {}),
                                 controller:
                                     _model.radioButtonValueController ??=
@@ -588,7 +588,7 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                               child: Row(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
+                                    MainAxisAlignment.spaceEvenly,
                                 children: [
                                   Text(
                                     '0',
@@ -612,33 +612,25 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                                   ),
                                   Align(
                                     alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: SliderTheme(
-                                      data: SliderThemeData(
-                                        showValueIndicator:
-                                            ShowValueIndicator.onDrag,
-                                      ),
-                                      child: Container(
-                                        width: 230.0,
-                                        child: Slider(
-                                          activeColor: Color(0xFF74795F),
-                                          inactiveColor: Color(0xFF696D4C),
-                                          min: 0.0,
-                                          max: 720.0,
-                                          value: _model.sliderValue ??= 720.0,
-                                          label: _model.sliderValue
-                                              ?.toStringAsFixed(0),
-                                          onChanged: (newValue) {
-                                            newValue = double.parse(
-                                                newValue.toStringAsFixed(0));
-                                            safeSetState(() =>
-                                                _model.sliderValue = newValue);
-                                          },
-                                        ),
+                                    child: Container(
+                                      width: 200.0,
+                                      child: Slider.adaptive(
+                                        activeColor: Color(0xFF74795F),
+                                        inactiveColor: Color(0xFF696D4C),
+                                        min: 0.0,
+                                        max: 720.0,
+                                        value: _model.sliderValue1 ??= 720.0,
+                                        onChanged: (newValue) {
+                                          newValue = double.parse(
+                                              newValue.toStringAsFixed(0));
+                                          safeSetState(() =>
+                                              _model.sliderValue1 = newValue);
+                                        },
                                       ),
                                     ),
                                   ),
                                   Text(
-                                    _model.sliderValue.toString(),
+                                    _model.sliderValue1.toString(),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -668,21 +660,20 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                       thickness: 2.0,
                       color: FlutterFlowTheme.of(context).alternate,
                     ),
-                    Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(6.0, 0.0, 6.0, 6.0),
-                      child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(),
+                    Container(
+                      decoration: BoxDecoration(),
+                      child: Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(6.0, 0.0, 6.0, 6.0),
                         child: Column(
                           mainAxisSize: MainAxisSize.max,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
                               padding: EdgeInsetsDirectional.fromSTEB(
-                                  6.0, 0.0, 6.0, 6.0),
+                                  12.0, 0.0, 6.0, 8.0),
                               child: Text(
-                                'الترتيب ',
+                                'سعر الورشة ',
                                 textAlign: TextAlign.start,
                                 style: FlutterFlowTheme.of(context)
                                     .labelMedium
@@ -703,81 +694,74 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                                     ),
                               ),
                             ),
-                            FlutterFlowChoiceChips(
-                              options: [
-                                ChipData('اختيارنا لك'),
-                                ChipData('الأعلى سعر '),
-                                ChipData('الأقل سعر')
-                              ],
-                              onChanged: (val) => safeSetState(() =>
-                                  _model.choiceChipsValue2 = val?.firstOrNull),
-                              selectedChipStyle: ChipStyle(
-                                backgroundColor: Color(0x94696D4C),
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
+                            Align(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  Text(
+                                    '0',
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w600,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                  Align(
+                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    child: Container(
+                                      width: 200.0,
+                                      child: Slider.adaptive(
+                                        activeColor: Color(0xFF74795F),
+                                        inactiveColor: Color(0xFF696D4C),
+                                        min: 0.0,
+                                        max: 1000.0,
+                                        value: _model.sliderValue2 ??= 1000.0,
+                                        onChanged: (newValue) {
+                                          newValue = double.parse(
+                                              newValue.toStringAsFixed(0));
+                                          safeSetState(() =>
+                                              _model.sliderValue2 = newValue);
+                                        },
                                       ),
-                                      color: FlutterFlowTheme.of(context).info,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
                                     ),
-                                iconColor: FlutterFlowTheme.of(context).info,
-                                iconSize: 16.0,
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                  Text(
+                                    _model.sliderValue2.toString(),
+                                    style: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w600,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w600,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                ],
                               ),
-                              unselectedChipStyle: ChipStyle(
-                                backgroundColor: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                textStyle: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontWeight,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .fontStyle,
-                                      ),
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryText,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                iconColor:
-                                    FlutterFlowTheme.of(context).secondaryText,
-                                iconSize: 16.0,
-                                elevation: 0.0,
-                                borderRadius: BorderRadius.circular(8.0),
-                              ),
-                              chipSpacing: 10.0,
-                              rowSpacing: 8.0,
-                              multiselect: false,
-                              initialized: _model.choiceChipsValue2 != null,
-                              alignment: WrapAlignment.start,
-                              controller: _model.choiceChipsValueController2 ??=
-                                  FormFieldController<List<String>>(
-                                ['اختيارنا لك'],
-                              ),
-                              wrapped: true,
                             ),
                           ],
                         ),
@@ -807,19 +791,22 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                                 ? _model.dropDownValue!
                                 : '';
                         FFAppState().filterCategories =
-                            _model.choiceChipsValues1 != null &&
-                                    (_model.choiceChipsValues1)!.isNotEmpty
-                                ? _model.choiceChipsValues1!
+                            _model.choiceChipsValues != null &&
+                                    (_model.choiceChipsValues)!.isNotEmpty
+                                ? _model.choiceChipsValues!
                                 : [].toList().cast<String>();
                         FFAppState().filterGender =
                             _model.radioButtonValue != null &&
                                     _model.radioButtonValue != ''
                                 ? _model.radioButtonValue!
                                 : '';
-                        FFAppState().filterDuration = valueOrDefault<double>(
-                          _model.sliderValue,
-                          1000.0,
-                        );
+                        FFAppState().filterDuration =
+                            _model.sliderValue1 != null
+                                ? _model.sliderValue1!
+                                : 1000.0;
+                        FFAppState().filterPrice = _model.sliderValue2 != null
+                            ? _model.sliderValue2!
+                            : 5000.0;
                         safeSetState(() {});
                         Navigator.pop(context);
                       },
@@ -876,19 +863,19 @@ class _FilterBottomSheetWidgetState extends State<FilterBottomSheetWidget> {
                           _model.dropDownValue = null;
                         });
                         safeSetState(() {
-                          _model.choiceChipsValueController1?.reset();
-                          _model.choiceChipsValueController2?.reset();
+                          _model.choiceChipsValueController?.reset();
                         });
                         safeSetState(() =>
-                            _model.choiceChipsValueController1?.value = []);
+                            _model.choiceChipsValueController?.value = []);
+                        safeSetState(() {
+                          _model.radioButtonValueController?.reset();
+                        });
                         FFAppState().filterCity = '';
                         FFAppState().filterCategories = [];
                         FFAppState().filterGender = '';
                         FFAppState().filterDuration = 1000.0;
+                        FFAppState().filterPrice = 5000.0;
                         safeSetState(() {});
-                        safeSetState(() {
-                          _model.radioButtonValueController?.reset();
-                        });
                       },
                     ),
                   ),

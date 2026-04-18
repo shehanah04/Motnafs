@@ -6,6 +6,7 @@ import '/index.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'auth_page_model.dart';
 export 'auth_page_model.dart';
 
@@ -46,7 +47,17 @@ class _AuthPageWidgetState extends State<AuthPageWidget> {
         singleRecord: true,
       ).then((s) => s.firstOrNull);
       if (_model.hobbyyistQ != null) {
-        context.pushNamed(FirstHobbyistHomePageWidget.routeName);
+        _model.fetchedHobbyist = await queryHobbyistRecordOnce(
+          queryBuilder: (hobbyistRecord) => hobbyistRecord.where(
+            'UID',
+            isEqualTo: currentUserUid,
+          ),
+          singleRecord: true,
+        ).then((s) => s.firstOrNull);
+        if (_model.fetchedHobbyist?.personalityType != null &&
+            _model.fetchedHobbyist?.personalityType != '') {}
+
+        context.pushNamed(HobbyistHomePageWidget.routeName);
       } else {
         _model.vendorQ = await queryVendorRecordOnce(
           queryBuilder: (vendorRecord) => vendorRecord.where(
@@ -56,9 +67,46 @@ class _AuthPageWidgetState extends State<AuthPageWidget> {
           singleRecord: true,
         ).then((s) => s.firstOrNull);
         if (_model.vendorQ != null) {
-          context.pushNamed(VendorHomePageWidget.routeName);
+          if ((_model.vendorQ?.status == 'Approved') ||
+              (_model.vendorQ?.status == 'Updated')) {
+            context.pushNamed(VendorProfilePageWidget.routeName);
+          } else {
+            if (_model.vendorQ?.status == 'Pending') {
+              context.pushNamed(LoginWidget.routeName);
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'عذرًا، لايزال حسابك قيد المراجعة',
+                    style: TextStyle(
+                      color: FlutterFlowTheme.of(context).primaryBackground,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  duration: Duration(milliseconds: 4000),
+                  backgroundColor: FlutterFlowTheme.of(context).primaryText,
+                ),
+              );
+            } else {
+              context.pushNamed(LoginWidget.routeName);
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'نأسف لإبلاغك بأنه تعذر قبول طلب التسجيل',
+                    style: TextStyle(
+                      color: FlutterFlowTheme.of(context).primaryBackground,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  duration: Duration(milliseconds: 4000),
+                  backgroundColor: FlutterFlowTheme.of(context).primaryText,
+                ),
+              );
+            }
+          }
         } else {
-          context.pushNamed(AdminHomepageWidget.routeName);
+          context.pushNamed(AdminHomePageWidget.routeName);
         }
       }
     });
@@ -88,12 +136,11 @@ class _AuthPageWidgetState extends State<AuthPageWidget> {
             backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
             body: Center(
               child: SizedBox(
-                width: 50.0,
-                height: 50.0,
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    FlutterFlowTheme.of(context).primary,
-                  ),
+                width: 30.0,
+                height: 30.0,
+                child: SpinKitFoldingCube(
+                  color: Color(0x6293B2A0),
+                  size: 30.0,
                 ),
               ),
             ),
@@ -129,12 +176,11 @@ class _AuthPageWidgetState extends State<AuthPageWidget> {
                 if (!snapshot.hasData) {
                   return Center(
                     child: SizedBox(
-                      width: 50.0,
-                      height: 50.0,
-                      child: CircularProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          FlutterFlowTheme.of(context).primary,
-                        ),
+                      width: 30.0,
+                      height: 30.0,
+                      child: SpinKitFoldingCube(
+                        color: Color(0x6293B2A0),
+                        size: 30.0,
                       ),
                     ),
                   );
@@ -164,12 +210,11 @@ class _AuthPageWidgetState extends State<AuthPageWidget> {
                         if (!snapshot.hasData) {
                           return Center(
                             child: SizedBox(
-                              width: 50.0,
-                              height: 50.0,
-                              child: CircularProgressIndicator(
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  FlutterFlowTheme.of(context).primary,
-                                ),
+                              width: 30.0,
+                              height: 30.0,
+                              child: SpinKitFoldingCube(
+                                color: Color(0x6293B2A0),
+                                size: 30.0,
                               ),
                             ),
                           );

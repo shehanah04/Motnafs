@@ -65,6 +65,16 @@ class HobbyistRecord extends FirestoreRecord {
   DocumentReference? get test => _test;
   bool hasTest() => _test != null;
 
+  // "UID" field.
+  String? _uid;
+  String get uid => _uid ?? '';
+  bool hasUid() => _uid != null;
+
+  // "monthlyBonusLastGrantedAt" field.
+  DateTime? _monthlyBonusLastGrantedAt;
+  DateTime? get monthlyBonusLastGrantedAt => _monthlyBonusLastGrantedAt;
+  bool hasMonthlyBonusLastGrantedAt() => _monthlyBonusLastGrantedAt != null;
+
   void _initializeFields() {
     _name = snapshotData['Name'] as String?;
     _phoneNumber = snapshotData['PhoneNumber'] as String?;
@@ -76,6 +86,9 @@ class HobbyistRecord extends FirestoreRecord {
     _dob = snapshotData['DOB'] as DateTime?;
     _user = snapshotData['User'] as DocumentReference?;
     _test = snapshotData['Test'] as DocumentReference?;
+    _uid = snapshotData['UID'] as String?;
+    _monthlyBonusLastGrantedAt =
+        snapshotData['monthlyBonusLastGrantedAt'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -123,6 +136,8 @@ Map<String, dynamic> createHobbyistRecordData({
   DateTime? dob,
   DocumentReference? user,
   DocumentReference? test,
+  String? uid,
+  DateTime? monthlyBonusLastGrantedAt,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -136,6 +151,8 @@ Map<String, dynamic> createHobbyistRecordData({
       'DOB': dob,
       'User': user,
       'Test': test,
+      'UID': uid,
+      'monthlyBonusLastGrantedAt': monthlyBonusLastGrantedAt,
     }.withoutNulls,
   );
 
@@ -156,7 +173,9 @@ class HobbyistRecordDocumentEquality implements Equality<HobbyistRecord> {
         e1?.photoURL == e2?.photoURL &&
         e1?.dob == e2?.dob &&
         e1?.user == e2?.user &&
-        e1?.test == e2?.test;
+        e1?.test == e2?.test &&
+        e1?.uid == e2?.uid &&
+        e1?.monthlyBonusLastGrantedAt == e2?.monthlyBonusLastGrantedAt;
   }
 
   @override
@@ -170,7 +189,9 @@ class HobbyistRecordDocumentEquality implements Equality<HobbyistRecord> {
         e?.photoURL,
         e?.dob,
         e?.user,
-        e?.test
+        e?.test,
+        e?.uid,
+        e?.monthlyBonusLastGrantedAt
       ]);
 
   @override

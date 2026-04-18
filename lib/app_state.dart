@@ -98,10 +98,39 @@ class FFAppState extends ChangeNotifier {
     _filterDuration = value;
   }
 
-  String _filterSort = '';
-  String get filterSort => _filterSort;
-  set filterSort(String value) {
-    _filterSort = value;
+  double _filterPrice = 5000.0;
+  double get filterPrice => _filterPrice;
+  set filterPrice(double value) {
+    _filterPrice = value;
+  }
+
+  List<String> _recommendedWorkshops = ['rP6zCvV8GFJm72kYGSou'];
+  List<String> get recommendedWorkshops => _recommendedWorkshops;
+  set recommendedWorkshops(List<String> value) {
+    _recommendedWorkshops = value;
+  }
+
+  void addToRecommendedWorkshops(String value) {
+    recommendedWorkshops.add(value);
+  }
+
+  void removeFromRecommendedWorkshops(String value) {
+    recommendedWorkshops.remove(value);
+  }
+
+  void removeAtIndexFromRecommendedWorkshops(int index) {
+    recommendedWorkshops.removeAt(index);
+  }
+
+  void updateRecommendedWorkshopsAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    recommendedWorkshops[index] = updateFn(_recommendedWorkshops[index]);
+  }
+
+  void insertAtIndexInRecommendedWorkshops(int index, String value) {
+    recommendedWorkshops.insert(index, value);
   }
 }
 

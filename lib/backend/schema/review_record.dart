@@ -15,37 +15,43 @@ class ReviewRecord extends FirestoreRecord {
     _initializeFields();
   }
 
-  // "Rating" field.
-  int? _rating;
-  int get rating => _rating ?? 0;
-  bool hasRating() => _rating != null;
-
   // "Content" field.
   String? _content;
   String get content => _content ?? '';
   bool hasContent() => _content != null;
-
-  // "DateTime" field.
-  DateTime? _dateTime;
-  DateTime? get dateTime => _dateTime;
-  bool hasDateTime() => _dateTime != null;
-
-  // "Workshop" field.
-  DocumentReference? _workshop;
-  DocumentReference? get workshop => _workshop;
-  bool hasWorkshop() => _workshop != null;
 
   // "Hobbyist" field.
   DocumentReference? _hobbyist;
   DocumentReference? get hobbyist => _hobbyist;
   bool hasHobbyist() => _hobbyist != null;
 
+  // "Session" field.
+  DocumentReference? _session;
+  DocumentReference? get session => _session;
+  bool hasSession() => _session != null;
+
+  // "created_at" field.
+  DateTime? _createdAt;
+  DateTime? get createdAt => _createdAt;
+  bool hasCreatedAt() => _createdAt != null;
+
+  // "rating" field.
+  int? _rating;
+  int get rating => _rating ?? 0;
+  bool hasRating() => _rating != null;
+
+  // "workshop_ref" field.
+  DocumentReference? _workshopRef;
+  DocumentReference? get workshopRef => _workshopRef;
+  bool hasWorkshopRef() => _workshopRef != null;
+
   void _initializeFields() {
-    _rating = castToType<int>(snapshotData['Rating']);
     _content = snapshotData['Content'] as String?;
-    _dateTime = snapshotData['DateTime'] as DateTime?;
-    _workshop = snapshotData['Workshop'] as DocumentReference?;
     _hobbyist = snapshotData['Hobbyist'] as DocumentReference?;
+    _session = snapshotData['Session'] as DocumentReference?;
+    _createdAt = snapshotData['created_at'] as DateTime?;
+    _rating = castToType<int>(snapshotData['rating']);
+    _workshopRef = snapshotData['workshop_ref'] as DocumentReference?;
   }
 
   static CollectionReference get collection =>
@@ -82,19 +88,21 @@ class ReviewRecord extends FirestoreRecord {
 }
 
 Map<String, dynamic> createReviewRecordData({
-  int? rating,
   String? content,
-  DateTime? dateTime,
-  DocumentReference? workshop,
   DocumentReference? hobbyist,
+  DocumentReference? session,
+  DateTime? createdAt,
+  int? rating,
+  DocumentReference? workshopRef,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
-      'Rating': rating,
       'Content': content,
-      'DateTime': dateTime,
-      'Workshop': workshop,
       'Hobbyist': hobbyist,
+      'Session': session,
+      'created_at': createdAt,
+      'rating': rating,
+      'workshop_ref': workshopRef,
     }.withoutNulls,
   );
 
@@ -106,16 +114,23 @@ class ReviewRecordDocumentEquality implements Equality<ReviewRecord> {
 
   @override
   bool equals(ReviewRecord? e1, ReviewRecord? e2) {
-    return e1?.rating == e2?.rating &&
-        e1?.content == e2?.content &&
-        e1?.dateTime == e2?.dateTime &&
-        e1?.workshop == e2?.workshop &&
-        e1?.hobbyist == e2?.hobbyist;
+    return e1?.content == e2?.content &&
+        e1?.hobbyist == e2?.hobbyist &&
+        e1?.session == e2?.session &&
+        e1?.createdAt == e2?.createdAt &&
+        e1?.rating == e2?.rating &&
+        e1?.workshopRef == e2?.workshopRef;
   }
 
   @override
-  int hash(ReviewRecord? e) => const ListEquality()
-      .hash([e?.rating, e?.content, e?.dateTime, e?.workshop, e?.hobbyist]);
+  int hash(ReviewRecord? e) => const ListEquality().hash([
+        e?.content,
+        e?.hobbyist,
+        e?.session,
+        e?.createdAt,
+        e?.rating,
+        e?.workshopRef
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is ReviewRecord;

@@ -45,6 +45,36 @@ class RequestRecord extends FirestoreRecord {
   DocumentReference? get sender => _sender;
   bool hasSender() => _sender != null;
 
+  // "RequestType" field.
+  String? _requestType;
+  String get requestType => _requestType ?? '';
+  bool hasRequestType() => _requestType != null;
+
+  // "AdminResponse" field.
+  String? _adminResponse;
+  String get adminResponse => _adminResponse ?? '';
+  bool hasAdminResponse() => _adminResponse != null;
+
+  // "CommunityName" field.
+  String? _communityName;
+  String get communityName => _communityName ?? '';
+  bool hasCommunityName() => _communityName != null;
+
+  // "Description" field.
+  String? _description;
+  String get description => _description ?? '';
+  bool hasDescription() => _description != null;
+
+  // "PhotoURL" field.
+  String? _photoURL;
+  String get photoURL => _photoURL ?? '';
+  bool hasPhotoURL() => _photoURL != null;
+
+  // "CategoryName" field.
+  String? _categoryName;
+  String get categoryName => _categoryName ?? '';
+  bool hasCategoryName() => _categoryName != null;
+
   void _initializeFields() {
     _topic = snapshotData['Topic'] as String?;
     _content = snapshotData['Content'] as String?;
@@ -52,6 +82,12 @@ class RequestRecord extends FirestoreRecord {
     _stauts = snapshotData['Stauts'] as String?;
     _admin = snapshotData['Admin'] as DocumentReference?;
     _sender = snapshotData['Sender'] as DocumentReference?;
+    _requestType = snapshotData['RequestType'] as String?;
+    _adminResponse = snapshotData['AdminResponse'] as String?;
+    _communityName = snapshotData['CommunityName'] as String?;
+    _description = snapshotData['Description'] as String?;
+    _photoURL = snapshotData['PhotoURL'] as String?;
+    _categoryName = snapshotData['CategoryName'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -95,6 +131,12 @@ Map<String, dynamic> createRequestRecordData({
   String? stauts,
   DocumentReference? admin,
   DocumentReference? sender,
+  String? requestType,
+  String? adminResponse,
+  String? communityName,
+  String? description,
+  String? photoURL,
+  String? categoryName,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -104,6 +146,12 @@ Map<String, dynamic> createRequestRecordData({
       'Stauts': stauts,
       'Admin': admin,
       'Sender': sender,
+      'RequestType': requestType,
+      'AdminResponse': adminResponse,
+      'CommunityName': communityName,
+      'Description': description,
+      'PhotoURL': photoURL,
+      'CategoryName': categoryName,
     }.withoutNulls,
   );
 
@@ -120,12 +168,30 @@ class RequestRecordDocumentEquality implements Equality<RequestRecord> {
         e1?.dateTime == e2?.dateTime &&
         e1?.stauts == e2?.stauts &&
         e1?.admin == e2?.admin &&
-        e1?.sender == e2?.sender;
+        e1?.sender == e2?.sender &&
+        e1?.requestType == e2?.requestType &&
+        e1?.adminResponse == e2?.adminResponse &&
+        e1?.communityName == e2?.communityName &&
+        e1?.description == e2?.description &&
+        e1?.photoURL == e2?.photoURL &&
+        e1?.categoryName == e2?.categoryName;
   }
 
   @override
-  int hash(RequestRecord? e) => const ListEquality().hash(
-      [e?.topic, e?.content, e?.dateTime, e?.stauts, e?.admin, e?.sender]);
+  int hash(RequestRecord? e) => const ListEquality().hash([
+        e?.topic,
+        e?.content,
+        e?.dateTime,
+        e?.stauts,
+        e?.admin,
+        e?.sender,
+        e?.requestType,
+        e?.adminResponse,
+        e?.communityName,
+        e?.description,
+        e?.photoURL,
+        e?.categoryName
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is RequestRecord;

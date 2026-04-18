@@ -25,9 +25,15 @@ class AdminRecord extends FirestoreRecord {
   DocumentReference? get user => _user;
   bool hasUser() => _user != null;
 
+  // "UID" field.
+  String? _uid;
+  String get uid => _uid ?? '';
+  bool hasUid() => _uid != null;
+
   void _initializeFields() {
     _name = snapshotData['Name'] as String?;
     _user = snapshotData['User'] as DocumentReference?;
+    _uid = snapshotData['UID'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -66,11 +72,13 @@ class AdminRecord extends FirestoreRecord {
 Map<String, dynamic> createAdminRecordData({
   String? name,
   DocumentReference? user,
+  String? uid,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'Name': name,
       'User': user,
+      'UID': uid,
     }.withoutNulls,
   );
 
@@ -82,11 +90,12 @@ class AdminRecordDocumentEquality implements Equality<AdminRecord> {
 
   @override
   bool equals(AdminRecord? e1, AdminRecord? e2) {
-    return e1?.name == e2?.name && e1?.user == e2?.user;
+    return e1?.name == e2?.name && e1?.user == e2?.user && e1?.uid == e2?.uid;
   }
 
   @override
-  int hash(AdminRecord? e) => const ListEquality().hash([e?.name, e?.user]);
+  int hash(AdminRecord? e) =>
+      const ListEquality().hash([e?.name, e?.user, e?.uid]);
 
   @override
   bool isValidKey(Object? o) => o is AdminRecord;
