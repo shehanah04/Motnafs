@@ -38,6 +38,7 @@ class CreateTestCall {
         'lang': "ar",
         'company_name': "متنفس",
         'completed_message': "تم إكمال الاختبار بنجاح",
+        'theme_color': "#616C66",
       },
       returnBody: true,
       encodeBodyUtf8: false,
@@ -101,7 +102,7 @@ class SendEmailGroup {
       'https://api.sendgrid.com/v3/mail';
   static Map<String, String> headers = {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_SENDGRID_API_KEY',
+    'Authorization': 'Bearer API-KEY',
   };
   static ApproveEmailCall approveEmailCall = ApproveEmailCall();
   static RejectEmailCall rejectEmailCall = RejectEmailCall();
@@ -144,7 +145,7 @@ class ApproveEmailCall {
       callType: ApiCallType.POST,
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer YOUR_SENDGRID_API_KEY',
+        'Authorization': 'Bearer API-KEY',
       },
       params: {},
       body: ffApiRequestBody,
@@ -196,7 +197,7 @@ class RejectEmailCall {
       callType: ApiCallType.POST,
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer YOUR_SENDGRID_API_KEY',
+        'Authorization': 'Bearer API-KEY',
       },
       params: {},
       body: ffApiRequestBody,

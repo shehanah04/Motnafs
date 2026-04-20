@@ -755,23 +755,16 @@ class _HobbyistBookingsPageWidgetState extends State<HobbyistBookingsPageWidget>
                                             StreamBuilder<List<BookingRecord>>(
                                               stream: queryBookingRecord(
                                                 queryBuilder: (bookingRecord) =>
-                                                    bookingRecord
-                                                        .where(Filter.or(
-                                                  Filter(
-                                                    'Status',
-                                                    isEqualTo: 'Completed',
-                                                  ),
-                                                  Filter(
-                                                    'Status',
-                                                    isEqualTo: 'Canceled ',
-                                                  ),
-                                                  Filter(
-                                                    'Hobbyist',
-                                                    isEqualTo:
-                                                        hobbyistBookingsPageHobbyistRecord
-                                                            ?.reference,
-                                                  ),
-                                                )),
+                                                    bookingRecord.whereIn(
+                                                        'Status', [
+                                                  'Completed',
+                                                  'Canceled'
+                                                ]).where(
+                                                  'Hobbyist',
+                                                  isEqualTo:
+                                                      hobbyistBookingsPageHobbyistRecord
+                                                          ?.reference,
+                                                ),
                                               ),
                                               builder: (context, snapshot) {
                                                 // Customize what your widget looks like when it's loading.
